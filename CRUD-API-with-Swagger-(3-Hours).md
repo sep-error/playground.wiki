@@ -123,6 +123,39 @@ Example for GET all students:
  *       200:
  *         description: List of students
  */
+
+
+/**
+ * @swagger
+ * /students:
+ *   post:
+ *     summary: Create a new student
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - name
+ *               - age
+ *             properties:
+ *               name:
+ *                 type: string
+ *                 example: Alice
+ *               age:
+ *                 type: integer
+ *                 example: 20
+ *     responses:
+ *       201:
+ *         description: Student created successfully
+ *         content:
+ *           application/json:
+ *             example:
+ *               id: 1
+ *               name: Alice
+ *               age: 20
+ */
 ```
 
 Do this for **POST, GET by ID, PUT, DELETE** as well.  
