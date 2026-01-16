@@ -44,7 +44,7 @@ google/flan-t5-large
 ```
 Endpoint:
 ```
-https://api-inference.huggingface.co/models/google/flan-t5-large
+https://router.huggingface.co/hf-inference/models/google/flan-t5-large
 ```
 
 ⚠️ Some school networks block this. We will implement a **local fallback** so the app still works offline.
@@ -61,7 +61,7 @@ Test in browser DevTools console or Node:
 
 ```js
 const response = await fetch(
-  "https://api-inference.huggingface.co/models/google/flan-t5-large",
+  "https://router.huggingface.co/hf-inference/models/google/flan-t5-large",
   {
     method: "POST",
     headers: { "Content-Type": "application/json" },
