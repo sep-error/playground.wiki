@@ -300,7 +300,7 @@ Commit:
 
 ---
 
-# 🧑‍🏫 Simplified Path (For Weaker Students)
+# 🧑‍🏫 Simplified Path
 
 If you are struggling:
 
@@ -313,7 +313,7 @@ If you are struggling:
 
 ---
 
-# 🚀 Challenge Tasks (Advanced Students)
+# 🚀 Challenge Tasks
 
 Choose any:
 
