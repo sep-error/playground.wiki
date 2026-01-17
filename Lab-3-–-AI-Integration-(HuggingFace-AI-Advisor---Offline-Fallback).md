@@ -40,7 +40,7 @@ This page allows users to:
 
 Primary model (fast & free tier):
 ```
-llama3-8b-8192
+llama-3.1-8b-instant
 ```
 Endpoint:
 ```
@@ -72,7 +72,7 @@ const response = await fetch(
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      model: "llama3-8b-8192",
+      model: "llama-3.1-8b-instant",
       messages: [{ 
         role: "user", 
         content: "Give a short calming message for someone feeling stressed." 
