@@ -63,6 +63,8 @@ Test in browser DevTools console or Node:
 // 1. Get a key from console.groq.com
 const API_KEY = "gsk_..."; 
 
+const response = await fetch( "https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { "Authorization": "Bearer API_KEY", "Content-Type": "application/json" }, body: JSON.stringify({ model: "llama-3.1-8b-instant", messages: [{ role: "user", content: "Give a short calming message for someone feeling stressed." }] }) } );
+
 const response = await fetch(
   "https://api.groq.com/openai/v1/chat/completions",
   {
