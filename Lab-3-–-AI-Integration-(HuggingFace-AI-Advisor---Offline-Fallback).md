@@ -1,6 +1,6 @@
 # 🤖 Software Engineering 2 – Laboratory Activity (3 Hours)
 ## Mental Health & Wellness Companion
-### Lab 3 – AI Integration (HuggingFace AI Advisor + Offline Fallback)
+### Lab 3 – AI Integration (Groq AI Advisor + Offline Fallback)
 
 **Duration:** 3 Hours  
 **Prerequisite:** Lab 2 (Vue project structure & routing)
@@ -38,14 +38,16 @@ This page allows users to:
 
 # 🌐 AI Source
 
-Primary model (free, no key required in many networks):
+Primary model (fast & free tier):
 ```
-google/flan-t5-large
+llama3-8b-8192
 ```
 Endpoint:
 ```
-https://router.huggingface.co/hf-inference/models/google/flan-t5-large
+https://api.groq.com/openai/v1/chat/completions
 ```
+
+⚠️ You will need a **free API Key** from [console.groq.com](https://console.groq.com).
 
 ---
 
@@ -53,42 +55,46 @@ https://router.huggingface.co/hf-inference/models/google/flan-t5-large
 
 ## 🕐 Hour 1 — Prepare & Test (60 mins)
 
-### ✅ Activity 1: Test AI API (Optional if network allows) — 20 mins
+### ✅ Activity 1: Test Groq API (Optional if network allows) — 20 mins
 
-Get the list of AI first.
-curl "https://generativelanguage.googleapis.com/v1beta/models?key=YOUR_API_KEY"
-
-curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=YOUR_NEW_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "contents": [{
-      "parts": [{"text": "Give a short calming message for a stressed student"}]
-    }]
-  }'
-
-Response:
-{
-  "candidates": [
-    {
-      "content": {
-        "parts": [
-          {
-            "text": "It's okay to feel overwhelmed. Take a deep breath and take things one step at a time."
-          }
-        ]
-      }
-    }
-  ]
-}
+Test in browser DevTools console or Node:
 
 
+// 1. Get a key from console.groq.com
+const API_KEY = "gsk_..."; 
+
+const response = await fetch(
+  "https://api.groq.com/openai/v1/chat/completions",
+  {
+    method: "POST",
+    headers: {
+      "Authorization": `Bearer ${API_KEY}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      model: "llama3-8b-8192",
+      messages: [{ 
+        role: "user", 
+        content: "Give a short calming message for someone feeling stressed." 
+      }]
+    })
+  }
+);
+
+const result = await response.json();
+console.log(result.choices[0].message.content);
+```
+
+If successful:
+- Screenshot the output
+- Save as: `ai_test_online.png`
 
 ---
 
 ### ⚠️ If AI Is BLOCKED by Network
 
 Some school networks block:
-- HuggingFace
+- Groq API
 - Public AI APIs
 - Cloud inference endpoints
 
@@ -148,21 +154,34 @@ src/services/aiService.js
 ```js
 import { fallbackMessages } from './fallbackMessages'
 
+// ⚠️ In a real app, use environment variables (import.meta.env.VITE_GROQ_API_KEY)
+const API_KEY = "gsk_..." // Replace with your Groq API Key
+
 export async function getAiMessage(prompt) {
   try {
     const response = await fetch(
-      "https://api-inference.huggingface.co/models/google/flan-t5-large",
+      "https://api.groq.com/openai/v1/chat/completions",
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ inputs: prompt })
+        headers: {
+          "Authorization": `Bearer ${API_KEY}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          model: "llama3-8b-8192",
+          messages: [
+            { role: "system", content: "You are a supportive mental health companion." },
+            { role: "user", content: prompt }
+          ]
+        })
       }
     )
 
     const result = await response.json()
 
-    if (result && result[0]?.generated_text) {
-      return result[0].generated_text
+    // Groq (OpenAI-compatible) response structure
+    if (result.choices && result.choices[0]?.message?.content) {
+      return result.choices[0].message.content
     }
 
     throw new Error("Invalid AI response")
@@ -308,7 +327,7 @@ Commit:
 
 If you are struggling:
 
-- Skip HuggingFace online test
+- Skip Groq online test
 - Only use `fallbackMessages.js`
 - Make `getAiMessage()` return random fallback message
 - Make the Vue page display messages correctly
