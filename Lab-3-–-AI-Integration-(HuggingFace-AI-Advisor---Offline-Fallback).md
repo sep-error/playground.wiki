@@ -87,6 +87,30 @@ const result = await response.json();
 console.log(result.choices[0].message.content);
 ```
 
+**Windows (Command Prompt):**
+```cmd
+curl -X POST "https://api.groq.com/openai/v1/chat/completions" ^
+  -H "Authorization: Bearer <YOUR_API_KEY>" ^
+  -H "Content-Type: application/json" ^
+  -d "{\"model\": \"llama-3.1-8b-instant\", \"messages\": [{\"role\": \"user\", \"content\": \"Give a short calming message for someone feeling stressed.\"}]}"
+```
+
+> **Windows (PowerShell):**
+```powershell
+$headers = @{
+  "Authorization" = "Bearer <YOUR_API_KEY>"
+  "Content-Type" = "application/json"
+}
+$body = @{
+  model = "llama-3.1-8b-instant"
+  messages = @(
+    @{ role = "user"; content = "Give a short calming message for someone feeling stressed." }
+  )
+} | ConvertTo-Json
+
+Invoke-RestMethod -Uri "https://api.groq.com/openai/v1/chat/completions" -Method Post -Headers $headers -Body $body
+```
+
 If successful:
 - Screenshot the output
 - Save as: `ai_test_online.png`
