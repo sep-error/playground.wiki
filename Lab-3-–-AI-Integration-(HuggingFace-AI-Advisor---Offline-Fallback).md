@@ -47,37 +47,41 @@ Endpoint:
 https://router.huggingface.co/hf-inference/models/google/flan-t5-large
 ```
 
-⚠️ Some school networks block this. We will implement a **local fallback** so the app still works offline.
-
 ---
 
 # 🧪 3-Hour Lab Breakdown
 
 ## 🕐 Hour 1 — Prepare & Test (60 mins)
 
-### ✅ Activity 1: Test HuggingFace API (Optional if network allows) — 20 mins
+### ✅ Activity 1: Test AI API (Optional if network allows) — 20 mins
 
-Test in browser DevTools console or Node:
+Get the list of AI first.
+curl "https://generativelanguage.googleapis.com/v1beta/models?key=YOUR_API_KEY"
 
-```js
-const response = await fetch(
-  "https://router.huggingface.co/hf-inference/models/google/flan-t5-large",
-  {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      inputs: "Give a short calming message for someone feeling stressed."
-    })
-  }
-);
+curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=YOUR_NEW_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "contents": [{
+      "parts": [{"text": "Give a short calming message for a stressed student"}]
+    }]
+  }'
 
-const result = await response.json();
-console.log(result[0].generated_text);
-```
+Response:
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "It's okay to feel overwhelmed. Take a deep breath and take things one step at a time."
+          }
+        ]
+      }
+    }
+  ]
+}
 
-If successful:
-- Screenshot the output
-- Save as: `ai_test_online.png`
+
 
 ---
 
