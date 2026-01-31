@@ -1,110 +1,106 @@
-# SE2 Lab 3 – MySQL Setup & Data Modeling (Windows OS)
+# 🧪 SE2 – Lab 3: MySQL Setup & Initial API Preparation (Windows)
 
-## 🪟 Windows OS – MySQL Setup Instructions (Lab 3)
+## 🎯 Objective
 
-This section is **specifically for students using Windows OS**.
+By the end of this lab, students will be able to:
+- Install and run MySQL on Windows
+- Create a database and tables using Command Prompt / PowerShell
+- Insert and retrieve data using SQL
+- Understand how this database will be used in Lab 4 (API + AI + CRUD)
+
+**⏱️ Time:** 3 hours
+**🖥️ Platform:** Windows OS
+**📦 Tools:** MySQL Server, Command Prompt / PowerShell
 
 ---
 
-## 🧩 Part 1 – Install MySQL on Windows
+## 🪟 Part 1 – Install MySQL on Windows
 
 ### Step 1: Download MySQL Installer
-
-1. Go to:  
-👉 https://dev.mysql.com/downloads/installer/
-2. Download **MySQL Installer for Windows**
-   - Choose: **mysql-installer-community**
+1. Go to: [https://dev.mysql.com/downloads/installer/](https://dev.mysql.com/downloads/installer/)
+2. Download: **✅ mysql-installer-community**
 
 ---
 
 ### Step 2: Run the Installer
-
 1. Open the installer
-2. Choose **Setup Type**:
-   - ✅ **Developer Default (Recommended)**
-3. Click **Next** and install all required components:
+2. Choose setup type: **✅ Developer Default**
+3. Click Next and install:
    - MySQL Server
-   - MySQL Workbench
+   - MySQL Workbench (optional, not required today)
    - MySQL Shell
 
 ---
 
 ### Step 3: MySQL Server Configuration
-
 During setup:
+- **Config Type:** Development Computer
+- **Port:** 3306
+- **Authentication:** Use Strong Password Encryption
+- **Set root password** (REMEMBER IT)
 
-1. **Config Type**  
-   - Select **Development Computer**
-2. **Connectivity**
-   - Port: `3306`
-   - Leave default settings
-3. **Authentication Method**
-   - Select **Use Strong Password Encryption**
-4. **Root Password**
-   - Set a password and **REMEMBER IT**
-5. Click **Next → Execute → Finish**
+Finish installation.
 
 ---
 
-## ✅ Part 2 – Verify MySQL Installation (Windows)
+## ✅ Part 2 – Verify MySQL Installation (Command Line)
 
-### Option A: Using MySQL Workbench (Recommended)
+1. Open Command Prompt or PowerShell
+   - Press `Windows + R`, type `cmd` or `powershell`, press `Enter`.
 
-1. Open **MySQL Workbench**
-2. Click:
-   - **Local instance MySQL80**
-3. Enter your **root password**
-4. You should see the **SQL Editor**
-
-📸 **Screenshot required after successful login**
-
----
-
-### Option B: Using Command Prompt / PowerShell
-
-1. Open **Command Prompt** or **PowerShell**
 2. Run:
+   ```bash
+   mysql --version
+   ```
 
-```bash
-mysql --version
-```
+   If not recognized, use:
+   ```bash
+   "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" --version
+   ```
 
-If not recognized, try:
-
-```bash
-"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" --version
-```
+**📸 Screenshot required**
 
 ---
 
-## 🔐 Part 3 – Login to MySQL (Windows)
+## 🔐 Part 3 – Login to MySQL (CLI Only)
 
+Run:
 ```bash
 mysql -u root -p
 ```
 
-Enter your root password when prompted.
+Enter your MySQL root password.
+
+You should see:
+```
+mysql>
+```
+
+**📸 Screenshot required**
 
 ---
 
-## 🗄️ Part 4 – Create Database (Windows)
+## 🗄️ Part 4 – Create Database
+
+Inside the MySQL prompt:
 
 ```sql
 CREATE DATABASE mental_health_db;
 USE mental_health_db;
 ```
 
-📸 Screenshot showing:
-```
+Expected output:
+```text
 Database changed
 ```
 
+**📸 Screenshot required**
+
 ---
 
-## 🧱 Part 5 – Create Tables (Windows)
+## 🧱 Part 5 – Create Tables (CLI)
 
-### users table
-
+### `users` table
 ```sql
 CREATE TABLE users (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -115,8 +111,7 @@ CREATE TABLE users (
 
 ---
 
-### mood_entries table
-
+### `mood_entries` table
 ```sql
 CREATE TABLE mood_entries (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -129,8 +124,7 @@ CREATE TABLE mood_entries (
 
 ---
 
-### ai_responses table
-
+### `ai_responses` table
 ```sql
 CREATE TABLE ai_responses (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -143,36 +137,34 @@ CREATE TABLE ai_responses (
 
 ---
 
-## 🔍 Part 6 – Verify Tables (Windows)
+## 🔍 Part 6 – Verify Tables
 
 ```sql
 SHOW TABLES;
 ```
 
 Expected output:
-```
+```text
 users
 mood_entries
 ai_responses
 ```
 
-📸 Screenshot required.
+**📸 Screenshot required**
 
 ---
 
-## ✏️ Part 7 – Test CRUD Operations (Windows)
+## ✏️ Part 7 – Insert Sample Data
 
 ### Insert User
-
 ```sql
 INSERT INTO users (full_name)
-VALUES ('Maria Santos');
+VALUES ('YOUR FULLNAME');
 ```
 
 ---
 
 ### Insert Mood Entry
-
 ```sql
 INSERT INTO mood_entries (user_id, mood_text)
 VALUES (1, 'Feeling anxious about deadlines');
@@ -180,73 +172,172 @@ VALUES (1, 'Feeling anxious about deadlines');
 
 ---
 
-### Select Data
+### Insert AI Response
+```sql
+INSERT INTO ai_responses (mood_entry_id, ai_message)
+VALUES (1, 'It is okay to feel overwhelmed. Take one step at a time.');
+```
+
+---
+
+## 📄 Part 8 – Read Data (JOIN)
 
 ```sql
-SELECT u.full_name, m.mood_text, m.created_at
+SELECT u.full_name, m.mood_text, a.ai_message
 FROM users u
-JOIN mood_entries m ON u.id = m.user_id;
+JOIN mood_entries m ON u.id = m.user_id
+JOIN ai_responses a ON m.id = a.mood_entry_id;
 ```
 
-📸 Screenshot required.
+**📸 Screenshot required**
 
 ---
 
-## ⚠️ Common Windows Issues & Fixes
+## 🚪 Part 9 – Exit MySQL
 
-### ❌ mysql is not recognized
+```sql
+exit
+```
 
-✅ Fix:
-- Add MySQL **bin** folder to Environment Variables  
-- Or use full path:
+---
 
+## 🌐 Part 10 – Initial API Setup (Preparation for Lab 4)
+
+⚠️ **No CRUD yet — connection only**
+
+### Create Project Folder
 ```bash
-"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe"
+mkdir api-server
+cd api-server
+npm init -y
 ```
 
 ---
 
-### ❌ Access denied for user 'root'
-
-✅ Fix:
-- Double-check password
-- Restart MySQL service:
-  - Open **Services**
-  - Restart **MySQL80**
-
----
-
-## 📌 Important Notes (Very Important)
-
-🚫 **Do NOT push the following to GitHub:**
-- Database passwords
-- `.env` files
-- MySQL configuration files
-
-✅ Use `.gitignore` in **Lab 4**.
-
----
-
-## 🔜 What This Prepares You For
-
-After today, students are ready for:
-
-### 👉 Lab 4 – CRUD API + MySQL + AI Integration
-
-They will:
-- Connect **Node.js** to MySQL
-- Store **AI responses**
-- Use **Vue frontend**
-
----
-
-## 📤 Final Submission Reminder
-
-Send all required screenshots to:
-
-📧 **seperror@gmail.com**
-
-Email Subject:
+### Install Dependencies
+```bash
+npm install express mysql2 cors dotenv
 ```
-SE2 Lab 3 – MySQL Setup – Full Name
+
+---
+
+### Create `.env` file
+```ini
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=mental_health_db
+PORT=3000
 ```
+🚫 **DO NOT PUSH .env TO GITHUB**
+
+Add to `.gitignore`:
+```text
+node_modules/
+.env
+```
+
+---
+
+### Create Database Connection (`db.js`)
+```javascript
+import mysql from "mysql2/promise";
+
+export const db = await mysql.createPool({
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME
+});
+```
+
+---
+
+### Simple Server Test (`server.js`)
+```javascript
+import express from "express";
+import dotenv from "dotenv";
+import { db } from "./db.js";
+
+dotenv.config();
+
+const app = express();
+
+app.get("/test-db", async (req, res) => {
+  const [rows] = await db.query("SELECT 1");
+  res.json({ status: "DB Connected", rows });
+});
+
+app.listen(process.env.PORT, () => {
+  console.log("Server running on port", process.env.PORT);
+});
+```
+
+Run:
+```bash
+node server.js
+```
+
+Open browser:
+[http://localhost:3000/test-db](http://localhost:3000/test-db)
+
+**📸 Screenshot required**
+
+---
+
+## 🧠 ERD Explanation (Conceptual)
+- `users` → one user
+- `mood_entries` → many moods per user
+- `ai_responses` → one AI response per mood
+
+**Relationships:**
+- `users` (1) → `mood_entries` (many)
+- `mood_entries` (1) → `ai_responses` (1)
+
+This structure will be used in Lab 4 for CRUD + AI.
+
+---
+
+## 📊 Grading Rubric (Lab 3 – 100 pts)
+
+| Task | Points |
+| :--- | :--- |
+| MySQL install & login | 20 |
+| Database & tables created | 20 |
+| Sample inserts | 20 |
+| SELECT with JOIN | 20 |
+| API DB connection test | 20 |
+
+---
+
+## 📤 Submission Instructions
+
+📧 **Email screenshots to:** seperror@gmail.com
+
+**Required screenshots:**
+1. MySQL login
+2. Database created
+3. Tables list
+4. SELECT result
+5. API `/test-db` response
+
+---
+
+## ⚠️ Important Notes
+
+🚫 **Do NOT push:**
+- `.env`
+- database passwords
+- `node_modules`
+
+✅ **Use .gitignore**
+
+---
+
+## 🔜 What’s Next
+
+**Lab 4 – CRUD API + MySQL + AI**
+- Create REST endpoints
+- Store moods
+- Save AI responses
+- Connect Vue frontend
