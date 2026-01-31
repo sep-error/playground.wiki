@@ -244,7 +244,7 @@ They will:
 
 Send all required screenshots to:
 
-📧 **seperrot@gmail.com**
+📧 **seperror@gmail.com**
 
 Email Subject:
 ```
